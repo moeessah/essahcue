@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3a2ee0">
+<title>Cue – Be the main character in every story</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 rx=%22130%22 fill=%22%23ffd62e%22/%3E%3Cg transform=%22translate(42 368) scale(0.26)%22%3E%3Cpath fill=%22%2316102b%22 d=%22M309 14Q241 14 190 -6Q139 -26 105 -62Q71 -98 54 -148Q37 -197 37 -256Q37 -318 54 -370Q72 -421 106 -459Q140 -497 190 -518Q240 -539 304 -539Q368 -539 416 -518Q463 -497 492 -460Q522 -422 533 -371L400 -328Q397 -359 384 -382Q370 -404 348 -416Q325 -427 297 -427Q268 -427 247 -416Q226 -404 212 -382Q197 -361 190 -330Q182 -300 182 -262Q182 -208 196 -170Q211 -133 240 -114Q268 -94 310 -94Q350 -94 374 -110Q398 -125 410 -150Q421 -174 424 -200L550 -172Q545 -133 528 -99Q512 -65 482 -40Q452 -15 410 -0Q367 14 309 14Z M810 14Q718 14 672 -48Q625 -111 625 -239V-525H769V-257Q769 -180 792 -142Q815 -105 862 -105Q890 -105 911 -119Q932 -133 947 -158Q962 -183 970 -217Q977 -251 978 -290V-525H1122V-214V0H1006L1005 -164H987Q972 -102 950 -62Q927 -23 892 -4Q858 14 810 14Z M1498 14Q1433 14 1382 -4Q1332 -22 1297 -56Q1262 -90 1244 -140Q1225 -190 1225 -253Q1225 -315 1242 -368Q1260 -420 1294 -458Q1328 -497 1377 -518Q1426 -539 1488 -539Q1548 -539 1595 -520Q1642 -500 1674 -461Q1705 -422 1720 -366Q1734 -309 1730 -236L1318 -232V-311L1647 -314L1596 -274Q1603 -327 1589 -361Q1575 -395 1548 -411Q1522 -427 1490 -427Q1452 -427 1423 -407Q1394 -387 1378 -348Q1362 -310 1362 -256Q1362 -171 1400 -131Q1437 -91 1498 -91Q1526 -91 1546 -98Q1565 -106 1578 -118Q1590 -130 1598 -145Q1605 -160 1610 -175L1735 -148Q1726 -111 1708 -82Q1691 -52 1662 -30Q1633 -9 1592 2Q1552 14 1498 14Z%22/%3E%3Ccircle fill=%22%233a2ee0%22 cx=%221860%22 cy=%22-85%22 r=%2285%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="description" content="Play 12K+ interactive stories where the characters talk back to you, or write your own. Cue is the home of stories that answer.">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cue">
+<meta property="og:title" content="Cue – Be the main character in every story">
+<meta property="og:description" content="Play 12K+ interactive stories where the characters talk back to you, or write your own. Cue is the home of stories that answer.">
+<meta property="og:image" content="images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cue logo beside a reader wrapped in a starry blanket, looking at a tablet">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cue – Be the main character in every story">
+<meta name="twitter:description" content="Play 12K+ interactive stories where the characters talk back to you, or write your own. Cue is the home of stories that answer.">
+<meta name="twitter:image" content="images/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=DM+Serif+Display:ital@0;1&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<script>try{var t=+localStorage.getItem("yn-intro-seen-at");if(t&&Date.now()-t<12096e5&&!/[?&]intro/.test(location.search))document.documentElement.classList.add("yi-seen")}catch(e){}</script>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/discovery.css">
+<link rel="stylesheet" href="css/app-ui.css">
+<link rel="stylesheet" href="css/riso.css">
+<link rel="stylesheet" href="css/intro.css">
+<style>html.yi-lock{overflow:hidden}</style>
+</head>
+<body>
+<div class="yi" id="yi" role="dialog" aria-modal="true" aria-label="A letter for you">
+  <div class="yi-body">
+    <div class="yi-card">
+      <img class="yi-tape" src="images2/yn-tape-washi-pink.webp" alt="" width="457" height="92">
+      <p class="yi-letter">
+        <span class="vh"></span>
+        <span class="yi-ghost" aria-hidden="true">Dear <span class="yi-mark">Y/n</span>,
+<span data-line>I told you not to open this.</span></span>
+        <span class="yi-typed" aria-hidden="true"></span>
+        <span class="yi-nudge" aria-hidden="true"><svg viewBox="0 0 60 40"><path d="M56 30C40 36 18 32 7 12M7 12l1 14M7 12l13 5"/></svg>type your name</span>
+      </p>
+      <span class="yi-sign" aria-hidden="true">– Cassian</span>
+      <button class="yi-seal" type="button" aria-label="Break the seal to enter">
+        <img class="yi-whole" src="images2/cue-seal-wax-lime.webp" alt="" width="700" height="666">
+        <img class="yi-half yi-half--l" src="images2/cue-seal-wax-lime.webp" alt="" width="700" height="666">
+        <img class="yi-half yi-half--r" src="images2/cue-seal-wax-lime.webp" alt="" width="700" height="666">
+      </button>
+    </div>
+    <span class="yi-hint" aria-hidden="true">do not open</span>
+  </div>
+  <button class="yi-skip" type="button">Skip</button>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3a5 5 0 0 1 3 4.7v1"/></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 17c0-5 1-9 5-11M4 17h5v-5H4M14 17c0-5 1-9 5-11M14 17h5v-5h-5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol></defs></svg>
+<div id="top">
+<nav class="nav" aria-label="Main">
+  <a class="wm" href="https://essahportfolio.vercel.app/" target="_blank" rel="noopener" aria-label="Cue, back to portfolio"><svg viewBox="37 -539 1908 553" aria-hidden="true"><path d="M309 14Q241 14 190 -6Q139 -26 105 -62Q71 -98 54 -148Q37 -197 37 -256Q37 -318 54 -370Q72 -421 106 -459Q140 -497 190 -518Q240 -539 304 -539Q368 -539 416 -518Q463 -497 492 -460Q522 -422 533 -371L400 -328Q397 -359 384 -382Q370 -404 348 -416Q325 -427 297 -427Q268 -427 247 -416Q226 -404 212 -382Q197 -361 190 -330Q182 -300 182 -262Q182 -208 196 -170Q211 -133 240 -114Q268 -94 310 -94Q350 -94 374 -110Q398 -125 410 -150Q421 -174 424 -200L550 -172Q545 -133 528 -99Q512 -65 482 -40Q452 -15 410 -0Q367 14 309 14Z M810 14Q718 14 672 -48Q625 -111 625 -239V-525H769V-257Q769 -180 792 -142Q815 -105 862 -105Q890 -105 911 -119Q932 -133 947 -158Q962 -183 970 -217Q977 -251 978 -290V-525H1122V-214V0H1006L1005 -164H987Q972 -102 950 -62Q927 -23 892 -4Q858 14 810 14Z M1498 14Q1433 14 1382 -4Q1332 -22 1297 -56Q1262 -90 1244 -140Q1225 -190 1225 -253Q1225 -315 1242 -368Q1260 -420 1294 -458Q1328 -497 1377 -518Q1426 -539 1488 -539Q1548 -539 1595 -520Q1642 -500 1674 -461Q1705 -422 1720 -366Q1734 -309 1730 -236L1318 -232V-311L1647 -314L1596 -274Q1603 -327 1589 -361Q1575 -395 1548 -411Q1522 -427 1490 -427Q1452 -427 1423 -407Q1394 -387 1378 -348Q1362 -310 1362 -256Q1362 -171 1400 -131Q1437 -91 1498 -91Q1526 -91 1546 -98Q1565 -106 1578 -118Q1590 -130 1598 -145Q1605 -160 1610 -175L1735 -148Q1726 -111 1708 -82Q1691 -52 1662 -30Q1633 -9 1592 2Q1552 14 1498 14Z"/><circle cx="1860" cy="-85" r="85" style="fill:var(--lime)"/></svg></a>
+  <div class="nl"><a href="#play">Play</a><a href="#shelf">Stories</a><a href="#write">Write</a><div class="top" id="top5"><button class="top-btn" type="button" aria-expanded="false" aria-controls="top5p"><b class="top-n" aria-hidden="true">1</b><span class="top-t"><small>Trending</small><em>Most played</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="top-panel" id="top5p" hidden><p class="top-h">Trending now.</p><ol class="top-ol"></ol><a class="top-all" href="#trending">See all trending →</a></div></div></div>
+  <form class="ns" id="navSearch" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" name="q" placeholder="Search genres or stories" aria-label="Search genres or stories" autocomplete="off" enterkeyhint="search"></form>
+  <div class="nr"><a class="btn" href="#get" data-tpl="Get the app {name}">Get the app</a></div>
+</nav>
+
+<!-- HERO: live headline and layered scrapbook artwork. -->
+<header class="hero" id="hero" aria-labelledby="hero-title">
+  <div class="hero-ribbon"><span>Read &amp; write</span><i aria-hidden="true">✦</i><span>Reader-insert stories</span><i aria-hidden="true">✦</i><span>Make choices</span><i aria-hidden="true">✦</i><span>Interactive fanfiction</span><i aria-hidden="true">✦</i><span>You = the main character</span></div>
+  <div class="hero-shell">
+    <div class="hero-copy">
+      <h1 id="hero-title">
+        <span class="hero-line">The <em class="hero-em">story</em></span>
+        <span class="hero-line">starts with</span>
+        <span class="hero-line"><label class="hero-name"><span class="vh">Type your name to put yourself in the story</span><input id="nameIn" type="text" maxlength="12" placeholder="you" autocomplete="given-name" autocapitalize="words" spellcheck="false"></label>.<span class="hero-hint" aria-hidden="true"><svg viewBox="0 0 60 40"><path d="M56 30C40 36 18 32 7 12M7 12l1 14M7 12l13 5"/></svg><em>type your name</em></span></span>
+        <svg class="hero-rays" viewBox="0 0 32 45" aria-hidden="true"><path d="M23 12L12 3M18 24L3 20M20 36L7 42"/></svg>
+      </h1>
+      <p class="hero-description">Step into 12K+ interactive fanfics and original stories where characters talk back and your choices change what happens next. Or write your own.</p>
+      <div class="hero-actions">
+        <a class="hero-read" href="#write">Write a story <span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pen"/></svg></span></a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img class="hero-castle" src="images/hero-castle.webp" srcset="images/hero-castle-640.webp 640w, images/hero-castle.webp 1130w" sizes="(max-width: 700px) 73vw, 47vw" width="1130" height="1392" alt="" fetchpriority="high" decoding="async">
+      <img class="hero-portrait" src="images/hero-portrait.webp" srcset="images/hero-portrait-640.webp 640w, images/hero-portrait.webp 1146w" sizes="(max-width: 700px) 45vw, 20vw" width="1146" height="1372" alt="" decoding="async">
+      <img class="hero-prince" src="images/hero-prince.webp" srcset="images/hero-prince-640.webp 640w, images/hero-prince.webp 1122w" sizes="(max-width: 700px) 70vw, 45vw" width="1122" height="1402" alt="" fetchpriority="high" decoding="async">
+      <img class="hero-reader" src="images/hero-reader.webp" srcset="images/hero-reader-640.webp 640w, images/hero-reader.webp 1268w" sizes="(max-width: 700px) 75vw, 48vw" width="1268" height="1241" alt="" decoding="async">
+      <img class="hero-moon" src="images/hero-moon-letter.webp" srcset="images/hero-moon-letter-480.webp 480w, images/hero-moon-letter.webp 1312w" sizes="(max-width: 700px) 45vw, 29vw" width="1312" height="1199" alt="" decoding="async">
+      <img class="hero-garden" src="images/hero-roman-arch.webp" srcset="images/hero-roman-arch-480.webp 480w, images/hero-roman-arch.webp 1151w" sizes="(max-width: 700px) 42vw, 27vw" width="1151" height="1366" alt="" decoding="async">
+      <img class="hero-blossom hero-blossom-low" src="images/hero-blossom-low.webp" srcset="images/hero-blossom-low-640.webp 640w, images/hero-blossom-low.webp 1109w" sizes="(max-width: 980px) 28vw, 14vw" width="1109" height="1419" alt="" decoding="async">
+      <img class="hero-blossom hero-blossom-high" src="images2/shelf-blush-blossom-640.webp" width="640" height="327" alt="" decoding="async">
+      <img class="hero-crown" src="images/hero-crown.webp" width="640" height="466" alt="" decoding="async">
+      <svg class="hero-doodle hero-sparkles" viewBox="0 0 50 90" aria-hidden="true"><path d="M27 5l4 18 10 5-11 5-4 18-4-18-10-5 11-5zM10 53l2 10 6 3-6 3-2 10-2-10-5-3 5-3z"/></svg>
+      <svg class="hero-doodle hero-love" viewBox="0 0 55 60" aria-hidden="true"><path d="M15 47S1 22 12 15c7-5 11 4 10 12C30 10 43 8 45 17c2 10-14 24-30 30zM22 53l17-9"/></svg>
+      <div class="hero-choice" role="group" aria-labelledby="hero-choice-prompt">
+        <p id="hero-choice-prompt" aria-live="polite">The prince leans in.<br>“You weren’t supposed to find this.”</p>
+        <button type="button" data-hero-choice="play" aria-pressed="false">Then tell me why.<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+        <button type="button" data-hero-choice="write" aria-pressed="false">Not your story. Mine.<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+        <img class="hero-seal" src="images2/cue-seal-wax-blue.webp" width="700" height="666" alt="" decoding="async">
+      </div>
+    </div>
+  </div>
+</header>
+<section class="pitch">
+  <p class="lede">For years, we fell in love with stories we could only read. Now <span class="hl">you’re</span> <mark>inside them.</mark></p>
+  <div class="tick" aria-hidden="true"><div class="tick-t"><span>Interactive stories</span><span>Fandom worlds</span><span>Your choices matter</span><span>Reader-insert fanfiction</span><span>Interactive stories</span><span>Fandom worlds</span><span>Your choices matter</span><span>Reader-insert fanfiction</span><span>Interactive stories</span><span>Fandom worlds</span><span>Your choices matter</span><span>Reader-insert fanfiction</span><span>Interactive stories</span><span>Fandom worlds</span><span>Your choices matter</span><span>Reader-insert fanfiction</span></div></div>
+</section>
+
+<!-- TRY IT: the prototype. Everything inside #screen is built by proto.js. Steps and phone share one state. -->
+<section class="play try" id="play" aria-label="Try Cue">
+  <div class="modes proto-modes" role="tablist" aria-label="Try Cue">
+    <button type="button" role="tab" aria-selected="true" data-proto-mode="play">Play a story</button>
+    <button type="button" role="tab" aria-selected="false" data-proto-mode="write">Write a story</button>
+  </div>
+  <div class="try-grid">
+    <div class="phone-col"><div class="phone" data-tone="light"><div class="notch"></div><div aria-hidden="true" class="statusbar"><time id="sb-time">9:41</time><span class="sb-icons"><svg viewBox="0 0 17 12"><rect y="8" width="3" height="4" rx=".7"/><rect x="4.7" y="5.5" width="3" height="6.5" rx=".7"/><rect x="9.4" y="3" width="3" height="9" rx=".7"/><rect x="14" width="3" height="12" rx=".7"/></svg><svg class="sb-wifi" id="sb-wifi" viewBox="0 0 16 12"><path d="M8 11.2 5.9 9a3 3 0 0 1 4.2 0L8 11.2zM3.9 6.9a6 6 0 0 1 8.2 0l-1.3 1.3a4.1 4.1 0 0 0-5.6 0L3.9 6.9zM1.5 4.4a9.4 9.4 0 0 1 13 0l-1.3 1.3a7.5 7.5 0 0 0-10.4 0L1.5 4.4z"/></svg><span class="sb-battery" id="sb-battery"><i></i></span></span></div><div class="screen" id="screen"></div></div><div class="theme-switch" role="group" aria-label="Phone look"><button type="button" data-theme-pick="light" aria-pressed="true">Light</button><button type="button" data-theme-pick="dark" aria-pressed="false">Dark</button></div><p class="coach" id="coach" role="status"></p></div>
+    <div class="try-copy">
+      <ol class="steps" id="steps"><li class="on" data-s="0"><i>1</i><b>Find a story</b><span>Browse your feed, open a story, read the author’s play guide.</span></li><li data-s="1"><i>2</i><b>Play by texting</b><span>Reply as yourself. The characters text back.</span></li><li data-s="2"><i>3</i><b>See what changed</b><span>Characters react to what you say. Watch trust move.</span></li><li data-s="3"><i>4</i><b>Follow your path</b><span>Chapters and relationships, saved as you go.</span></li><li data-s="4"><i>5</i><b>Make friends</b><span>Comment on stories and follow the writers you love.</span></li></ol>
+      <ol class="steps" id="write-steps" hidden><li class="on" data-write-step="premise"><i>1</i><b>Write it</b><span>Premise, characters, tags and style.</span></li><li data-write-step="test"><i>2</i><b>Test it</b><span>Play your own story before anyone else does.</span></li><li data-write-step="share"><i>3</i><b>Publish it</b><span>Share it with the community in the app.</span></li></ol>
+      <div class="try-cta try-cta-play"><a class="btn" href="#get">Get Cue</a></div>
+      <div class="try-cta try-cta-write"><a class="btn" href="#get">Start writing</a><div class="wa"><i style="background-image:url(images/av-dev.webp)"></i><span><b>@tallowmoth</b><small>Author of Lanternlight, Third Floor</small></span><em>48.2k plays</em></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDING: crawlable index. Chips filter in place. -->
+<section class="trend" id="trending" aria-labelledby="trendH">
+  <div class="trend-in">
+    <div class="trend-meta" aria-hidden="true"><span>Trending now</span><i class="trend-fl"></i></div>
+    <div class="trend-head"><h2 class="d h2" id="trendH">Twelve <em>thousand</em> stories, written by <u>readers.</u></h2></div>
+    <ul class="fans" aria-label="Fandoms"><li><button type="button" aria-pressed="true">Trending</button></li><li><button type="button" data-f="hp" aria-pressed="false">Castle &amp; Crown</button></li><li><button type="button" data-f="mha" aria-pressed="false">Heroes &amp; Magic</button></li><li><button type="button" data-f="marvel" aria-pressed="false">City Nights</button></li><li><button type="button" data-f="og" aria-pressed="false">Everyday</button></li></ul>
+    <p class="fan-line">Castles, caped rivals, rainy diners, shared flats and a lot of cats.</p>
+    <ol class="trend-list" tabindex="0" aria-label="Trending stories, scroll sideways">
+    <li data-f="hp" data-hot data-stamp="new-chapter"><a class="cv" href="#trending" style="--c:var(--pink)" tabindex="-1" aria-hidden="true"><img src="images/t-cover-02.webp" alt="" loading="lazy"></a><article><h3><a href="#trending">Lanternlight, Third Floor</a></h3><p>Marlow can’t sleep in the dorms, so he sleeps in the window seat on the third floor. Somebody keeps leaving a blanket there.</p><ul class="ct-list" aria-label="Tags"><li><a class="tg" href="#trending">fluff</a></li><li><a class="tg" href="#trending">slow burn</a></li><li><a class="tg" href="#trending">strangers to lovers</a></li></ul><p class="meta"><span>Castle &amp; Crown</span><span>♥ 1.2k</span><span>► 48.2k</span><a class="u" href="#trending"><i class="meta-av" style="background:url(images/av-dev.webp) 50% 30%/150%" aria-hidden="true"></i>tallowmoth</a></p></article></li>
+    <li data-f="hp" data-hot><a class="cv" href="#trending" style="--c:var(--lime)" tabindex="-1" aria-hidden="true"><img src="images/t-cover-01.webp" alt="" loading="lazy"></a><article><h3><a href="#trending">Detention with Vane</a></h3><p>Idris Vane doesn’t talk to first years. He has walked you to the library every day for two weeks and says it’s on his way.</p><ul class="ct-list" aria-label="Tags"><li><a class="tg" href="#trending">humor</a></li><li><a class="tg" href="#trending">rivals</a></li><li><a class="tg" href="#trending">flirting</a></li></ul><p class="meta"><span>Castle &amp; Crown</span><span>♥ 223</span><span>► 31.7k</span><a class="u" href="#trending"><i class="meta-av" style="background:url(images/char-sorceress.webp) 74% 17%/412%" aria-hidden="true"></i>nettlewick</a></p></article></li>
+    <li data-f="hp" data-hot data-stamp="plot-twist"><a class="cv" href="#trending" style="--c:var(--sky)" tabindex="-1" aria-hidden="true"><img src="images/t-char-dark-queen.webp" alt="" loading="lazy"></a><article><h3><a href="#trending">The Queen’s Second Heir</a></h3><p>The queen has no children. Then you show up at court with her mother’s ring and no explanation.</p><ul class="ct-list" aria-label="Tags"><li><a class="tg" href="#trending">secrets</a></li><li><a class="tg" href="#trending">secret identity</a></li><li><a class="tg" href="#trending">drama</a></li></ul><p class="meta"><span>Castle &amp; Crown</span><span>♥ 459</span><span>► 66.4k</span><a class="u" href="#trending"><i class="meta-av" style="background:url(images/av-jo.webp) 50% 30%/150%" aria-hidden="true"></i>quillandcrown</a></p></article></li>
+    <li data-f="mha" data-hot><a class="cv" href="#trending" style="--c:var(--pink)" tabindex="-1" aria-hidden="true"><img src="images/t-cover-04.webp" alt="" loading="lazy"></a><article><h3><a href="#trending">Slow Fuse</a></h3><p>You’ve liked Kade since the entrance trials. He’s too busy setting things on fire to notice.</p><ul class="ct-list" aria-label="Tags"><li><a class="tg" href="#trending">unrequited love</a></li><li><a class="tg" href="#trending">angst</a></li><li><a class="tg" href="#trending">romance</a></li></ul><p class="meta"><span>Heroes &amp; Magic</span><span>♥ 243</span><span>► 29.8k</span><a class="u" href="#trending"><i class="meta-av" style="background:url(images/char-elf-archer.webp) 50% 16%/412%" aria-hidden="true"></i>fusebox.fern</a></p></article></li>
+    <li data-f="og" data-hot><a class="cv" href="#trending" style="--c:var(--lime)" tabindex="-1" aria-hidden="true"><img src="images/t-cover-06.webp" alt="" loading="lazy"></a><article><h3><a href="#trending">Rent Split Three Ways</a></h3><p>Two tired flatmates adopt a stray. Turns out the stray has ears and opinions about the thermostat. The lease says nothing about this.</p><ul class="ct-list" aria-label="Tags"><li><a class="tg" href="#trending">cat/human hybrids</a></li><li><a class="tg" href="#trending">fluff and humor</a></li><li><a class="tg" href="#trending">found family</a></li></ul><p class="meta"><span>Everyday</span><span>♥ 249</span><span>► 40.1k</span><a class="u" href="#trending"><i class="meta-av" style="background:url(images/av-marguerite.webp) 50% 30%/150%" aria-hidden="true"></i>oatmilkdemon</a></p></article></li>
+    <li data-f="mha" hidden><a class="cv" href="#trending" style="--c:var(--sky)" tabindex="-1" aria-hidden="true"><img src="images/t-char-sorceress.webp" alt="" loading="lazy"></a><article><h3><a href="#trending">Mana Cost</a></h3><p>After a double shift at the tower, Mei just wants to play cards. Annoyingly, you’re the best player in the lobby and she’s losing to you.</p><ul class="ct-list" aria-label="Tags"><li><a class="tg" href="#trending">fluff</a></li><li><a class="tg" href="#trending">established relationship</a></li><li><a class="tg" href="#trending">cute</a></li></ul><p class="meta"><span>Heroes &amp; Magic</span><span>♥ 58</span><span>► 6.9k</span><a class="u" href="#trending"><i class="meta-av" style="background:url(images/char-golden-angel.webp) 43% 37%/538%" aria-hidden="true"></i>lowbattery_lu</a></p></article></li>
+    <li data-f="marvel" hidden><a class="cv" href="#trending" style="--c:var(--pink)" tabindex="-1" aria-hidden="true"><img src="images/t-cover-07.webp" alt="" loading="lazy"></a><article><h3><a href="#trending">Late Cake</a></h3><p data-tpl="Nobody at the lab has missed a birthday all year. Except {name’s|yours}.">Nobody at the lab has missed a birthday all year. Except yours.</p><ul class="ct-list" aria-label="Tags"><li><a class="tg" href="#trending">birthday</a></li><li><a class="tg" href="#trending">angst</a></li><li><a class="tg" href="#trending">hurt/comfort</a></li></ul><p class="meta"><span>City Nights</span><span>♥ 858</span><span>► 112.5k</span><a class="u" href="#trending"><i class="meta-av" style="background:url(images/av-priya.webp) 50% 30%/150%" aria-hidden="true"></i>sundayfoxes</a></p></article></li>
+    <li data-f="marvel" hidden><a class="cv" href="#trending" style="--c:var(--lime)" tabindex="-1" aria-hidden="true"><img src="images/t-book-bodyguard.webp" alt="" class="fit" loading="lazy"></a><article><h3><a href="#trending">Open Door Policy</a></h3><p data-tpl="Agent Pell has spent two years trying to get {name|you} to sign. After one more no, Pell moves the whole office onto {name’s|your} sofa.">Agent Pell has spent two years trying to get you to sign. After one more no, Pell moves the whole office onto your sofa.</p><ul class="ct-list" aria-label="Tags"><li><a class="tg" href="#trending">secrets</a></li><li><a class="tg" href="#trending">badass</a></li><li><a class="tg" href="#trending">fluff</a></li></ul><p class="meta"><span>City Nights</span><span>♥ 2.5k</span><span>► 214k</span><a class="u" href="#trending"><i class="meta-av" style="background:url(images/extra-char-witch.webp) 60% 36%/357%" aria-hidden="true"></i>pelltype</a></p></article></li>
+    <li data-f="marvel" hidden><a class="cv" href="#trending" style="--c:var(--sky)" tabindex="-1" aria-hidden="true"><img src="images/t-cover-09.webp" alt="" loading="lazy"></a><article><h3><a href="#trending">Table for One, Two Coffees</a></h3><p>Same diner, same booth, every night. He orders two coffees and only drinks one. You finally ask who the other is for.</p><ul class="ct-list" aria-label="Tags"><li><a class="tg" href="#trending">slow burn</a></li><li><a class="tg" href="#trending">mystery</a></li><li><a class="tg" href="#trending">romance</a></li></ul><p class="meta"><span>City Nights</span><span>♥ 213</span><span>► 23.4k</span><a class="u" href="#trending"><i class="meta-av" style="background:url(images/extra-char-sunglasses.webp) 41% 26%/310%" aria-hidden="true"></i>rainmaker.eli</a></p></article></li>
+    <li data-f="og" hidden><a class="cv" href="#trending" style="--c:var(--lime)" tabindex="-1" aria-hidden="true"><img src="images/t-book-hall-monitors.webp" alt="" class="fit" loading="lazy"></a><article><h3><a href="#trending">Peer Review</a></h3><p>Your thesis partner has notes on your footnotes, your sleep schedule and the way you chew pens. You have notes on him too.</p><ul class="ct-list" aria-label="Tags"><li><a class="tg" href="#trending">academic rivals</a></li><li><a class="tg" href="#trending">slow burn</a></li><li><a class="tg" href="#trending">banter</a></li></ul><p class="meta"><span>Everyday</span><span>♥ 2.2k</span><span>► 57.8k</span><a class="u" href="#trending"><i class="meta-av" style="background:url(images/char-grimoire-gasp.webp) 52% 28%/312%" aria-hidden="true"></i>halfpastnine</a></p></article></li>
+    </ol>
+    <p class="trend-none" id="trendNone" hidden>No stories match that yet. Try a genre like romance or angst.</p>
+  </div>
+</section>
+
+<!-- BOOKSHELF: a separate paper section; one book rail at every screen size. -->
+<section class="bookshelf" id="shelf" aria-label="Bookshelf of stories">
+  <div class="bookshelf-inner">
+    <div class="shelf-display">
+      <div class="shelf-stage">
+        <div class="shelf-view" aria-label="Interactive bookshelf: select a book or use the arrow keys">
+          <ul class="shelf-books" id="books">
+            <li class="shelf-book" style="--sr:0.1178;--cr:0.7056" data-title="Elementary, My Dear {name|Watson}" data-by="@sundaycasefile" data-plot="The case file is three years cold and the detective swears he works alone. You keep showing up with better theories and a thermos. He keeps saving you a seat." data-tags="mystery|found family|idiots in love">
+              <div class="shelf-book-cube"><img loading="lazy" class="shelf-book-spine" src="images2/shelf-spine-detective.webp" alt=""><img loading="lazy" class="shelf-book-cover" src="images2/shelf-cover-detective.webp" alt=""></div>
+              <button class="shelf-book-button" type="button" aria-label="Elementary, My Dear Watson by @sundaycasefile" data-tpl-label="Elementary, My Dear {name|Watson} by @sundaycasefile"></button>
+            </li>
+            <li class="shelf-book" style="--sr:0.1254;--cr:0.7022" data-title="Don’t Call 911 (Yet)" data-by="@crewcut" data-plot="Two rival crews end up sharing one van, one vault plan and one money bag. Nobody will admit the plan is falling apart, because everyone is busy arguing." data-tags="enemies to lovers|forced proximity|idiots in love">
+              <div class="shelf-book-cube"><img loading="lazy" class="shelf-book-spine" src="images2/shelf-spine-heist-911.webp" alt=""><img loading="lazy" class="shelf-book-cover" src="images2/shelf-cover-heist-911.webp" alt=""></div>
+              <button class="shelf-book-button" type="button" aria-label="Don’t Call 911 (Yet) by @crewcut"></button>
+            </li>
+            <li class="shelf-book" style="--sr:0.1347;--cr:0.6933" data-title="Ink &amp; Ruin" data-by="@redletterhex" data-plot="His family runs the city. The magic in his hands spills letters across every wall he walks past, and somehow you’re the only one who can read them." data-tags="mafia|enemies to lovers|mystery">
+              <div class="shelf-book-cube"><img loading="lazy" class="shelf-book-spine" src="images2/shelf-spine-ink-and-ruin.webp" alt=""><img loading="lazy" class="shelf-book-cover" src="images2/shelf-cover-ink-and-ruin.webp" alt=""></div>
+              <button class="shelf-book-button" type="button" aria-label="Ink &amp; Ruin by @redletterhex"></button>
+            </li>
+            <li class="shelf-book" style="--sr:0.1126;--cr:0.7" data-title="The Midnight Flashlight Club" data-by="@parcelwing" data-plot="Four friends, one blanket fort, one rule: stories only after lights out. Tonight someone tells one with a door in it, and the door turns out to be real." data-tags="found family|mystery">
+              <div class="shelf-book-cube"><img loading="lazy" class="shelf-book-spine" src="images2/shelf-spine-flashlight-club.webp" alt=""><img loading="lazy" class="shelf-book-cover" src="images2/shelf-cover-flashlight-club.webp" alt=""></div>
+              <button class="shelf-book-button" type="button" aria-label="The Midnight Flashlight Club by @parcelwing"></button>
+            </li>
+            <li class="shelf-book" style="--sr:0.1052;--cr:0.7078" data-title="Do Not Date the Bodyguard" data-by="@earpieceelle" data-plot="It’s the first rule in his contract. He has already broken it twice, once with a terrible poker face and once by taking the hit meant for you." data-tags="slow burn|possessive|hurt/comfort">
+              <div class="shelf-book-cube"><img loading="lazy" class="shelf-book-spine" src="images2/shelf-spine-bodyguard.webp" alt=""><img loading="lazy" class="shelf-book-cover" src="images2/shelf-cover-bodyguard.webp" alt=""></div>
+              <button class="shelf-book-button" type="button" aria-label="Do Not Date the Bodyguard by @earpieceelle"></button>
+            </li>
+            <li class="shelf-book" style="--sr:0.1247;--cr:0.7078" data-title="Hall Monitors" data-by="@rainonglass" data-plot="You and your rival drew the same hall duty for the whole semester. Four weeks in, you know his schedule, his snack order, and that he hums when he’s nervous." data-tags="enemies to lovers|forced proximity|slow burn">
+              <div class="shelf-book-cube"><img loading="lazy" class="shelf-book-spine" src="images2/shelf-spine-hall-monitors.webp" alt=""><img loading="lazy" class="shelf-book-cover" src="images2/shelf-cover-hall-monitors.webp" alt=""></div>
+              <button class="shelf-book-button" type="button" aria-label="Hall Monitors by @rainonglass"></button>
+            </li>
+            <li class="shelf-book" style="--sr:0.1269;--cr:0.68" data-title="The Crown Can Wait" data-by="@thornedthrone" data-plot="The queen hasn’t let anyone touch her in years. Then you trip into her throne room and she forgets to call the guards." data-tags="possessive|touch-starved|he falls first">
+              <div class="shelf-book-cube"><img loading="lazy" class="shelf-book-spine" src="images2/shelf-spine-crown-can-wait.webp" alt=""><img loading="lazy" class="shelf-book-cover" src="images2/shelf-cover-crown-can-wait.webp" alt=""></div>
+              <button class="shelf-book-button" type="button" aria-label="The Crown Can Wait by @thornedthrone"></button>
+            </li>
+            <li class="shelf-book" style="--sr:0.1223;--cr:0.6978" data-title="Fallen Upwards" data-by="@halobreaker" data-plot="A fallen angel lands in your apartment with a broken wing and no idea how to be held. You have bandages and a very small couch." data-tags="hurt/comfort|touch-starved|slow burn">
+              <div class="shelf-book-cube"><img loading="lazy" class="shelf-book-spine" src="images2/shelf-spine-fallen-upwards.webp" alt=""><img loading="lazy" class="shelf-book-cover" src="images2/shelf-cover-fallen-upwards.webp" alt=""></div>
+              <button class="shelf-book-button" type="button" aria-label="Fallen Upwards by @halobreaker"></button>
+            </li>
+            <li class="shelf-book lean" style="--sr:0.1183;--cr:0.6878" data-title="Dear Future Ex" data-by="@inkandspite" data-plot="You get paired for a letter project with the one person you can’t stand. Your first draft is an insult. His reply asks if you’ve eaten." data-tags="enemies to lovers|slow burn|he falls first">
+              <div class="shelf-book-cube"><img loading="lazy" class="shelf-book-spine" src="images2/shelf-spine-dear-future-ex.webp" alt=""><img loading="lazy" class="shelf-book-cover" src="images2/shelf-cover-dear-future-ex.webp" alt=""></div>
+              <button class="shelf-book-button" type="button" aria-label="Dear Future Ex by @inkandspite"></button>
+            </li>
+          </ul>
+        </div>
+        <img class="shelf-wood" src="images2/shelf-honey-wood.webp" srcset="images2/shelf-honey-wood-1000.webp 1000w, images2/shelf-honey-wood.webp 2048w" sizes="(max-width: 780px) 94vw, 64vw" width="2048" height="682" alt="" loading="lazy" decoding="async">
+        <img class="shelf-blossom" src="images2/shelf-blush-blossom.webp" srcset="images2/shelf-blush-blossom-640.webp 640w, images2/shelf-blush-blossom.webp 1754w" sizes="(max-width: 780px) 34vw, 23vw" width="1754" height="897" alt="" loading="lazy" decoding="async">
+        
+      </div>
+      <div class="shelf-controls">
+        <div class="shelf-filters" role="group" aria-label="Browse the bookshelf by trope">
+          <button type="button" data-shelf-tag="" aria-pressed="true">Reader faves <span aria-hidden="true">✦</span></button>
+          <button type="button" data-shelf-tag="slow burn" aria-pressed="false">Slow burns <span aria-hidden="true">✦</span></button>
+          <button type="button" data-shelf-tag="found family" aria-pressed="false">Found family <span aria-hidden="true">✦</span></button>
+          <button type="button" data-shelf-tag="mystery" aria-pressed="false">Mystery <span aria-hidden="true">✦</span></button>
+        </div>
+        <div class="shelf-nav" aria-label="Bookshelf controls">
+          <button id="shelfPrev" type="button" aria-label="Previous matching story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <output id="shelfPosition" aria-live="polite">1 / 9</output>
+          <button id="shelfNext" type="button" aria-label="Next matching story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <details class="shelf-details" id="shelfDetails">
+        <summary><span id="shelfTitle"></span><span class="shelf-details-hint">Read the blurb <b aria-hidden="true">+</b></span></summary>
+        <p class="shelf-author" id="shelfBy"></p>
+        <p class="shelf-plot" id="shelfPlot"></p>
+        <div class="shelf-story-tags" id="shelfTags" role="group" aria-label="Selected story tropes"></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<svg class="vh" aria-hidden="true" focusable="false">
+  <symbol id="rv-star" viewBox="0 0 24 24">
+    <path d="M12 2.6 14.8 8.5 21.3 9.3 16.5 13.8 17.8 20.2 12 17 6.2 20.2 7.5 13.8 2.7 9.3 9.2 8.5Z" fill="var(--lime)" stroke="var(--black)" stroke-width="1.1" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+<section class="nums" id="numbers">
+  <i class="rz rz-seal" aria-hidden="true"></i>
+  <div class="nums-grid">
+    <div class="n1"><div class="big">12K<sup>+</sup></div><p>stories, written by readers who got tired of waiting for a sequel.</p></div>
+    <div class="n2"><div class="big"><span id="rate">4.8</span></div><p>average rating from 2.3K early readers.</p></div>
+    <div class="n3"><div class="big">∞</div><p>ways every story can go. Rewind to check.</p></div>
+  </div>
+  <div class="quotes-wrap"><ul class="quotes" aria-label="Reader reviews, scroll sideways" tabindex="0">
+    <li>
+      <div class="rv-who"><span class="rv-av" style="--c:var(--pink)" aria-hidden="true"><img src="images/av-priya.webp" width="96" height="96" alt="" loading="lazy"></span><b class="rv-user">@priyaplaysslow</b></div>
+      <div class="rv-stars" role="img" aria-label="5 out of 5 stars"><svg class="rv-star" style="--i:0" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:1" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:2" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:3" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:4" aria-hidden="true"><use href="#rv-star"/></svg></div>
+      <blockquote>“I replayed the window seat scene like six times because I kept picking the dumbest option on purpose. Marlow gets so petty. I love him.”</blockquote>
+    </li>
+    <li>
+      <div class="rv-who"><span class="rv-av" style="--c:var(--sky)" aria-hidden="true"><img src="images/av-marguerite.webp" width="96" height="96" alt="" loading="lazy"></span><b class="rv-user">@marguerite_b</b></div>
+      <div class="rv-stars" role="img" aria-label="5 out of 5 stars"><svg class="rv-star" style="--i:0" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:1" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:2" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:3" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:4" aria-hidden="true"><use href="#rv-star"/></svg></div>
+      <blockquote>“My daughter put this on my phone. I’m 54 and I stayed up until one texting a fictional man about his feelings. Please don’t tell her.”</blockquote>
+    </li>
+    <li>
+      <div class="rv-who"><span class="rv-av" style="--c:var(--lime)" aria-hidden="true"><img src="images/av-jo.webp" width="96" height="96" alt="" loading="lazy"></span><b class="rv-user">@jo.makes.things</b></div>
+      <div class="rv-stars" role="img" aria-label="5 out of 5 stars"><svg class="rv-star" style="--i:0" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:1" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:2" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:3" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:4" aria-hidden="true"><use href="#rv-star"/></svg></div>
+      <blockquote>“Wrote a story on my lunch break and posted it before I could chicken out. Someone I’ve never met had played it by the time I got home. I keep refreshing.”</blockquote>
+    </li>
+    <li>
+      <div class="rv-who"><span class="rv-av" style="--c:var(--pink)" aria-hidden="true"><img src="images/rv-dani.webp" width="96" height="96" alt="" loading="lazy"></span><b class="rv-user">@danidotexe</b></div>
+      <div class="rv-stars" role="img" aria-label="5 out of 5 stars"><svg class="rv-star" style="--i:0" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:1" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:2" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:3" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:4" aria-hidden="true"><use href="#rv-star"/></svg></div>
+      <blockquote>“The tag filters actually work. I blocked angst and now everything in my feed has a cat in it. No notes.”</blockquote>
+    </li>
+    <li>
+      <div class="rv-who"><span class="rv-av" style="--c:var(--sky)" aria-hidden="true"><img src="images/av-dev.webp" width="96" height="96" alt="" loading="lazy"></span><b class="rv-user">@devvv_reads</b></div>
+      <div class="rv-stars" role="img" aria-label="5 out of 5 stars"><svg class="rv-star" style="--i:0" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:1" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:2" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:3" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:4" aria-hidden="true"><use href="#rv-star"/></svg></div>
+      <blockquote>“We pass the phone around on the sofa. Last night we argued twenty minutes over one choice and still picked the wrong one.”</blockquote>
+    </li>
+    <li>
+      <div class="rv-who"><span class="rv-av" style="--c:var(--lime)" aria-hidden="true"><img src="images/rv-cleo.webp" width="96" height="96" alt="" loading="lazy"></span><b class="rv-user">@cleo.after.dark</b></div>
+      <div class="rv-stars" role="img" aria-label="5 out of 5 stars"><svg class="rv-star" style="--i:0" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:1" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:2" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:3" aria-hidden="true"><use href="#rv-star"/></svg><svg class="rv-star" style="--i:4" aria-hidden="true"><use href="#rv-star"/></svg></div>
+      <blockquote>“They stay in character even when I’m being annoying on purpose. I spent ten minutes trying to derail the queen and she just kept being the queen.”</blockquote>
+    </li>
+  </ul><i class="rz rz-swipe" aria-hidden="true"></i></div>
+  
+</section>
+
+<!-- FEATURES: three small live cards (Rewind, Characters, Community). Behaviour in proto.js. -->
+<section class="more" aria-label="More of Cue">
+<div class="trio">
+<article><i class="rz rz-rewind" aria-hidden="true"></i><div class="tile rewind-demo" data-rewind-demo="" role="img" aria-label="Demo of an interactive story. Dante says you weren’t supposed to find this. You reply “Then tell me why” and he says he was trying to protect you. You rewind and ask “Who else knows?” instead, and he pulls away."><div class="rw-stage"><div class="rw-body">
+<div class="rw-top"><span class="rw-who"><img alt="" src="images/cast-dante-t.webp" width="40" height="40"/>Dante</span><span class="rw-take">Take 1</span><span class="rw-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></div>
+<div class="rw-thread"><div class="rw-b them">“You weren’t supposed to find this.”</div><div class="rw-b me">“Then tell me why.”</div><div class="rw-b them">“Because I was trying to protect you.”</div><div class="rw-chip"><i></i>Dante softens</div></div>
+<div class="rw-compose"><span class="rw-typed" data-ph="Say something…"></span><span class="rw-send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></span></div>
+</div></div></div><small>Interactive stories</small><h3>Don’t like it? Rewind.</h3><p>Every message changes the scene. Go back and say something else to see where it goes.</p></article>
+<article><i class="sp sticker-heart-bookmark" style="--w:60px;right:.4rem;top:18px;--z:3;--r:12deg" aria-hidden="true"></i><div class="tile"><img alt="A character from Cue stories" class="feature-character-img" loading="lazy" src="images/card-lucien.webp"/></div><small>Characters</small><h3>They have opinions about you</h3><p>Pick who you talk to. They remember what you said and hold it against you, fondly.</p></article>
+<article><div class="tile friends-tile" id="tile-comments" role="group" aria-label="Community: a group chat voting on what happens next"><div class="ft-stage"><div class="ft-scene" data-scene="0"><div class="ft-body ft-chat">
+<div class="ft-room"><span class="ft-stack"><img class="ft-avatar" src="images/av-priya.webp" alt=""/><img class="ft-avatar" src="images/av-dev.webp" alt=""/><img class="ft-avatar" src="images/av-jo.webp" alt=""/><img class="ft-avatar" src="images/av-marguerite.webp" alt=""/></span><span class="ft-who"><b>Door Club</b><small>4 reading together</small></span></div>
+<div class="ft-msg"><img class="ft-avatar" src="images/av-priya.webp" alt=""/><div class="ft-bubble"><b>Priya</b><p>absolutely not. that’s how the first person disappears</p></div></div>
+<div class="ft-poll" role="group" aria-label="The door is open. Now what?"><p class="ft-q">The door is open. Now what?<small id="ftVotes">50 votes</small></p>
+<button type="button" class="ft-opt" data-k="a"><span>Go in</span><b>0%</b></button>
+<button type="button" class="ft-opt" data-k="b"><span>Wait for Wren</span><b>0%</b></button>
+<button type="button" class="ft-opt" data-k="c"><span>Run</span><b>0%</b></button></div>
+</div></div></div></div><small>Community</small><h3>Make friends who get you.</h3><p>Comment on stories, follow the writers you love, or pull your friends in and decide what happens next together.</p></article>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-grid">
+    <div class="faq-intro"><i class="rz rz-psst" aria-hidden="true"></i><h2 class="d h2">Questions.</h2><p class="lede">Ask Wren. Pick a line and she answers.</p></div>
+    <div class="fq" id="fq">
+      <div class="fq-head">
+        <span class="av" aria-hidden="true"><img loading="lazy" src="images/t-cast-wren.webp" alt=""></span>
+        <div class="who"><b>Wren</b><small>answers anything about Cue</small></div>
+        <button class="fq-rew" id="fqRew" type="button" disabled>Rewind</button>
+      </div>
+      <div class="fq-log" id="fqLog" role="log" aria-live="polite"></div>
+      <div class="fq-tray">
+        <p id="fqLabel">Pick your line</p>
+        <div class="fq-pills" id="fqPills" role="group" aria-labelledby="fqLabel"></div>
+      </div>
+    </div>
+    <dl class="fq-src" id="fqSrc">
+    <dt>Is it free?</dt><dd>Cue is free to download, with in-app purchases.</dd>
+    <dt>Do I have to write anything?</dt><dd>No. Most of the fun is playing. Writing is there when you want to publish a story of your own.</dd>
+    <dt>Who makes the stories?</dt><dd>Readers do. The library is community-written and has passed 12,000 stories.</dd>
+    <dt>Can I play with friends?</dt><dd>Yes. Invite friends into the same story and play it together.</dd>
+    <dt>What if I regret a choice?</dt><dd>Rewind. Every moment in a story can be replayed another way.</dd>
+    <dt>What’s the age rating?</dt><dd>Cue is rated 13+. Stories are romance, slow burn and a lot of angst, with no sexual content, and heavy themes are tagged before you open a story. If you spot something that crosses the line, report it in a couple of taps.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="close" id="get">
+  <i class="close-blob" aria-hidden="true"></i>
+  <i class="sp sticker-spark" style="--w:96px;left:7%;top:9%;--r:-12deg" aria-hidden="true"></i><i class="sp seal-pink" style="--w:92px;right:7%;top:8%;--r:10deg" aria-hidden="true"></i>
+  <figure class="stk cut s-c" aria-hidden="true"><img src="images2/yn-close-couple-riso.webp" width="800" height="1067" alt="" loading="lazy"></figure>
+  <h2 class="d" data-tpl="Create a story, {name}.">Create your story.</h2>
+  <p class="lede">Step inside and start your first story tonight.</p>
+  <div class="stores">
+    <figure class="stk qr"><img src="images/qr-code.webp" width="500" height="500" alt="QR code linking to the portfolio" loading="lazy"></figure>
+    <div class="get-btns">
+      <a class="btn s" href="https://essahportfolio.vercel.app/" target="_blank" rel="noopener">See my portfolio</a>
+    </div>
+  </div>
+</section>
+
+<!-- BACK COVER -->
+<footer class="back">
+  <div class="back-grid">
+    <div>
+      <p class="blurb">Interactive stories where the characters talk back. Play one tonight, or write your own.</p>
+    </div>
+    <div class="bc" aria-hidden="true"><svg id="barcode" viewBox="0 0 100 60" preserveAspectRatio="none"></svg></div>
+    <nav class="links" aria-label="Footer"><a href="#play">Play</a><a href="#shelf">Stories</a><a href="#write">Write</a><a href="#trending">Browse</a><a href="#faq">FAQ</a></nav>
+  </div>
+  <p class="legal"><a href="https://essahportfolio.vercel.app/" target="_blank" rel="noopener">Essah</a></p>
+</footer>
+
+
+</div>
+
+<script src="js/main.js" defer></script>
+<script src="js/intro.js" defer></script>
+<script src="js/proto.js" defer></script>
+</body></html>
