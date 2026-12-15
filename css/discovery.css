@@ -1,0 +1,233 @@
+/* Discovery owns Trending and the standalone paper bookshelf. */
+
+/* ---------- Trending ----------
+   Dark section, cream print cards. Artwork comes from images/: black marks are tinted through a mask
+   (--mark), coloured pieces (tape) are used as-is. */
+.trend {
+  --card-gap: clamp(14px, 1.4vw, 22px);
+  --ink: color-mix(in srgb, var(--black) 62%, transparent);
+  position: relative;
+  padding: var(--pad) var(--gut) clamp(44px, 5vw, 72px);
+  background: var(--black);
+  color: var(--white);
+}
+.trend-in { max-width: var(--max); margin-inline: auto; }
+
+/* shared mask recipe for every tinted riso mark in this section */
+.trend-fl, .trend-head em::before, .trend-head u::after, .trend-list > li[data-stamp]::after, .trend .meta::before {
+  content: "";
+  -webkit-mask: var(--mark) center / 100% 100% no-repeat;
+  mask: var(--mark) center / 100% 100% no-repeat;
+}
+
+/* header strip */
+.trend-meta { display: flex; align-items: center; justify-content: flex-start; gap: 12px; margin-bottom: 20px; font: 600 .75rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.trend-meta > span:first-child { opacity: .75; }
+.trend-fl { --mark: url(../images2/yn-fleuron-starburst.webp); flex: none; margin-inline: auto; width: 30px; height: 30px; background: var(--lime); }
+
+/* headline: blue ink blob behind "million", wavy pink underline under "readers." */
+.trend-head h2 { position: relative; isolation: isolate; max-width: 10em; }
+.trend-head em { position: relative; display: inline-block; font-style: normal; }
+.trend-head em::before { --mark: url(../images2/yn-blob-ink-puddle.webp); position: absolute; z-index: -1; inset: -22% -15% -34%; background: var(--blue); rotate: -2deg; }
+.trend-head u { position: relative; color: var(--lime); text-decoration: none; white-space: nowrap; }
+.trend-head u::after { --mark: url(../images2/yn-doodle-underline-wave.webp); position: absolute; left: -2%; right: -2%; bottom: -.1em; height: .3em; background: var(--pink); }
+
+/* fandom filter */
+.fans { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; list-style: none; }
+.fans button { min-height: 44px; padding: .5em 1em; border: 1px solid color-mix(in srgb, var(--white) 65%, transparent); border-radius: 99px; font: 500 .88rem/1.1 var(--sans); }
+.fans button:hover, .fans [aria-pressed=true] { background: var(--lime); border-color: var(--lime); color: var(--black); }
+.fans :focus-visible, .trend-list:focus-visible { outline-color: var(--white); }
+.fan-line { margin-top: 16px; font-size: .9rem; opacity: .75; }
+
+/* card rail. Top padding leaves room for the tape, bottom/side padding for the second-ink shadow. */
+.trend-list {
+  display: flex;
+  gap: var(--card-gap);
+  margin: 12px -12px 0;
+  padding: 26px 12px 22px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lime) transparent;
+  list-style: none;
+}
+.trend-list > li {
+  --tape: url(../images2/yn-tape-washi-pink.webp);
+  --tilt: -.3deg;
+  position: relative;
+  flex: 0 0 calc((100% - 4 * var(--card-gap)) / 5);
+  display: flex;
+  flex-direction: column;
+  min-width: 210px;
+  padding: 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: url(../images2/yn-paper-tone-paper.webp) 0 0 / 384px, var(--paper);
+  box-shadow: 4px 5px 0 var(--blue);
+  color: var(--black);
+  rotate: var(--tilt);
+  scroll-snap-align: start;
+  transition: translate .2s var(--ease), rotate .2s var(--ease);
+}
+.trend-list > li:nth-child(4n+2) { --tape: url(../images2/yn-tape-washi-lime.webp); --tilt: .25deg; }
+.trend-list > li:nth-child(4n+3) { --tape: url(../images2/yn-tape-washi-blue.webp); --tilt: -.2deg; }
+.trend-list > li:nth-child(4n) { --tape: url(../images2/yn-tape-washi-kraft.webp); --tilt: .35deg; }
+.trend-list > li[hidden] { display: none; }
+.trend-list > li:hover { translate: 0 -4px; rotate: 0deg; }
+
+/* washi tape holds each card to the rail */
+.trend-list > li::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: -12px;
+  width: 92px;
+  aspect-ratio: 457 / 92;
+  translate: -50% 0;
+  rotate: calc(var(--tilt) * -6);
+  background: var(--tape) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+/* rubber stamps, set in data-stamp on the card and inked in the second colour */
+.trend-list > li[data-stamp]::after {
+  --mark: var(--stamp);
+  position: absolute;
+  z-index: 3;
+  right: 14px;
+  bottom: 14px;
+  width: var(--stamp-w);
+  aspect-ratio: var(--stamp-ar);
+  rotate: -6deg;
+  background: color-mix(in srgb, var(--blue) 82%, transparent);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.trend-list > li[data-stamp=new-chapter] { --stamp: url(../images2/yn-stamp-new-chapter-black.webp); --stamp-w: 104px; --stamp-ar: 700 / 181; }
+.trend-list > li[data-stamp=plot-twist] { --stamp: url(../images2/yn-stamp-plot-twist-black.webp); --stamp-w: 72px; --stamp-ar: 1; }
+
+/* cover art */
+.trend .cv { position: relative; display: block; flex: 1 0 auto; width: 100%; aspect-ratio: 6 / 5; overflow: hidden; border-radius: 6px; background: var(--c, var(--sky)); }
+.trend .cv img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 23%; }
+.trend .cv img.fit { object-fit: contain; object-position: center; }
+
+/* text: natural height; the cover above grows to take up any spare room so cards have no empty gaps */
+.trend-list article { display: flex; flex: none; flex-direction: column; padding: 14px 2px 0; }
+.trend h3 { font: 400 clamp(1.4rem, 1.65vw, 1.7rem)/1.02 var(--disp); letter-spacing: -.01em; }
+.trend h3 a:hover, .trend .meta a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.trend article > p:not(.meta) { display: -webkit-box; margin-top: 8px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; color: color-mix(in srgb, var(--black) 78%, transparent); font-size: .84rem; line-height: 1.4; }
+.trend .ct-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; list-style: none; }
+.trend .tg { display: block; padding: .3em .65em; border: 1px solid color-mix(in srgb, var(--black) 40%, transparent); border-radius: 99px; font: 500 .72rem/1.2 var(--sans); }
+.trend .tg:hover { background: var(--lime); }
+
+/* footer: a perforated tear line, then author, then counts */
+.trend .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 0; padding-top: 16px; font: 600 .74rem/1.2 var(--sans); }
+.trend .meta::before { --mark: url(../images2/yn-perforation-h.webp); order: -2; width: 100%; height: 8px; margin-bottom: 4px; background: var(--ink); -webkit-mask-size: auto 100%; mask-size: auto 100%; -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x; -webkit-mask-position: 0 0; mask-position: 0 0; }
+.trend .meta > span:first-child { display: none; }
+.trend .meta > span { opacity: .75; }
+.trend .meta .u { order: -1; display: flex; align-items: center; gap: 6px; width: 100%; min-height: 28px; }
+.trend .meta-av { flex: none; width: 24px; height: 24px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--sky); }
+.trend-none { margin-top: 28px; font-weight: 600; }
+
+/* A torn edge separates the dark cards from the warm paper section. */
+.bookshelf {
+  --shelf-motion: .65s;
+  --spine-delay: .45s;
+  position: relative;
+  padding: clamp(36px, 4vw, 58px) var(--gut) clamp(40px, 5vw, 72px);
+  background: url(../images2/yn-paper-tone-paper.webp) 0 0/512px, var(--paper);
+  color: var(--black);
+}
+.bookshelf::before {
+  content: "";
+  position: absolute;
+  inset: -40px 0 auto;
+  height: 100px;
+  background: url(../images2/yn-paper-tone-paper.webp) 0 40px/512px, var(--paper);
+  -webkit-mask: url(../images2/yn-edge-torn-a-top-mask.webp) 0 0/100% 100% no-repeat;
+  mask: url(../images2/yn-edge-torn-a-top-mask.webp) 0 0/100% 100% no-repeat;
+  pointer-events: none;
+}
+.bookshelf-inner { max-width: min(var(--max), 1040px); margin-inline: auto; }
+.shelf-display { min-width: 0; margin-inline: auto; }
+.shelf-stage { --book-height: clamp(180px, 21vw, 300px); position: relative; padding: 18px 0 clamp(58px, 6vw, 86px); }
+.shelf-view { position: relative; z-index: 2; translate: 0 clamp(7px, 1.5vw, 22px); height: var(--book-height); margin-inline: 6%; perspective: 1800px; overflow-x: clip; touch-action: pan-y; }
+.shelf-books { display: flex; align-items: flex-end; gap: 3px; width: max-content; height: 100%; list-style: none; transform-style: preserve-3d; transition: transform var(--shelf-motion) var(--ease); }
+.shelf-book { --depth: calc(var(--book-height) * var(--sr)); --cover-width: calc(var(--book-height) * var(--cr)); position: relative; flex: none; width: var(--depth); height: 100%; transform-style: preserve-3d; transition: width var(--shelf-motion) var(--ease), rotate var(--shelf-motion) var(--ease), translate var(--shelf-motion) var(--ease); }
+.shelf-book.is-open { width: var(--cover-width); }
+.shelf-book.lean:not(.is-open) { rotate: -6deg; translate: calc(var(--book-height) * .1045 - 3px) 0; transform-origin: 0 100%; }
+.shelf-book::after { content: ""; position: absolute; inset: auto -8% -7px; height: 16px; background: radial-gradient(closest-side, color-mix(in srgb, var(--black) 30%, transparent), transparent); pointer-events: none; }
+.shelf-book-cube { position: absolute; inset: 0 auto 0 50%; width: 0; pointer-events: none; transform-style: preserve-3d; transform: translateZ(calc(var(--cover-width) / -2)); transition: transform var(--shelf-motion) var(--ease), translate .2s var(--ease); }
+.shelf-book.is-open .shelf-book-cube { transform: translateZ(calc(var(--depth) / -2)) rotateY(-90deg); }
+.shelf-book:not(.is-open):hover .shelf-book-cube, .shelf-book:has(.shelf-book-button:focus-visible) .shelf-book-cube { translate: 0 -8px; }
+.shelf-book-spine, .shelf-book-cover { position: absolute; top: 0; height: 100%; max-width: none; backface-visibility: hidden; transition: opacity .2s, filter .2s, visibility 0s; }
+.shelf-book-spine { left: calc(var(--depth) / -2); width: var(--depth); transform: translateZ(calc(var(--cover-width) / 2)); }
+.shelf-book-cover { left: calc(var(--cover-width) / -2); width: var(--cover-width); transform: rotateY(90deg) translateZ(calc(var(--depth) / 2)); visibility: hidden; transition-delay: 0s, 0s, var(--shelf-motion); }
+.shelf-book.is-open .shelf-book-cover { visibility: visible; transition-delay: 0s; }
+.shelf-book.is-open .shelf-book-spine { visibility: hidden; transition-delay: 0s, 0s, var(--spine-delay); }
+.shelf-book.dim :is(.shelf-book-spine, .shelf-book-cover) { opacity: .3; filter: grayscale(.8); }
+.shelf-book-button { position: absolute; z-index: 2; inset: 0; min-width: 24px; }
+.shelf-wood { position: absolute; z-index: 0; top: calc(18px + var(--book-height)); left: 0; width: 100%; height: auto; transform: translateY(-34%); pointer-events: none; }
+.shelf-blossom { position: absolute; z-index: 3; right: 4.5%; bottom: clamp(24px, 3.2vw, 46px); width: 15%; height: auto; rotate: 3deg; scale: -1 1; pointer-events: none; }
+.shelf-controls { position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; }
+.shelf-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.shelf-filters button { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--black) 45%, transparent); border-radius: 99px; background: var(--white); font: 500 .75rem/1.1 var(--sans); }
+.shelf-filters span { color: var(--lime); text-shadow: 0 0 1px var(--black); }
+.shelf-filters button:hover, .shelf-filters [aria-pressed=true] { background: var(--lime); }
+.shelf-filters [aria-pressed=true] span { color: var(--black); text-shadow: none; }
+.shelf-nav { display: flex; align-items: center; gap: 8px; }
+.shelf-nav button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--black); border-radius: 50%; background: var(--paper); }
+.shelf-nav button:hover { background: var(--lime); }
+.shelf-nav button:disabled { opacity: .3; cursor: default; }
+.shelf-nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.shelf-nav output { min-width: 40px; text-align: center; font: 500 .75rem/1 var(--sans); }
+.shelf-details { position: relative; z-index: 4; margin: 18px auto 0; max-width: 620px; padding-top: 12px; }
+.shelf-details summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; cursor: pointer; list-style: none; }
+.shelf-details summary::-webkit-details-marker { display: none; }
+#shelfTitle { font: 400 1.35rem/1.1 var(--disp); }
+.shelf-details-hint { flex: none; display: flex; align-items: center; gap: 8px; font: 500 .72rem/1 var(--sans); }
+.shelf-details-hint b { font-size: 1.3rem; font-weight: 400; }
+.shelf-details[open] .shelf-details-hint b { transform: rotate(45deg); }
+.shelf-author { margin: 4px 0 10px; font: 600 .8rem/1.2 var(--sans); opacity: .7; }
+.shelf-plot { font: 400 1.3rem/1.2 var(--disp); }
+.shelf-story-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.shelf-story-tags button { min-height: 36px; padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--black) 40%, transparent); border-radius: 99px; font: 500 .72rem/1.2 var(--sans); }
+.shelf-story-tags button:hover, .shelf-story-tags [aria-pressed=true] { background: var(--lime); }
+
+@media (max-width: 1100px) {
+  .trend-list > li { flex-basis: calc((100% - 3 * var(--card-gap)) / 4); min-width: 200px; }
+    .shelf-details-hint { font-size: .65rem; }
+}
+@media (max-width: 780px) {
+        .shelf-stage { --book-height: clamp(190px, 40vw, 280px); padding-bottom: 68px; }
+  .shelf-blossom { right: 5%; bottom: 52px; width: 22%; }
+    .shelf-details { margin-top: 16px; }
+}
+@media (max-width: 600px) {
+  .trend-list > li { flex-basis: 68vw; min-width: 220px; }
+  .trend-meta { font-size: .65rem; }
+    
+  .fans { gap: 6px; }
+  .fans button { font-size: .78rem; }
+  .shelf-view { margin-inline: 4%; }
+  .shelf-filters button { min-height: 44px; font-size: .7rem; }
+  .shelf-nav button { width: 44px; height: 44px; }
+  .shelf-details summary { gap: 10px; }
+  .shelf-details-hint { font-size: .62rem; }
+  #shelfTitle { font-size: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bookshelf { --shelf-motion: 0s; --spine-delay: 0s; }
+  .trend-list > li, .shelf-books, .shelf-book, .shelf-book-cube, .shelf-book-spine, .shelf-book-cover { transition: none; }
+}
+
+/* uneven curved section edges: bookshelf -> reviews (blue), reviews -> more (sky) */
+.bookshelf,.nums{--wave-h:clamp(36px,7vw,104px)}
+.bookshelf{padding-bottom:calc(clamp(40px,5vw,72px) + var(--wave-h) * .6)}
+.nums{padding-bottom:calc(clamp(40px,5vw,70px) + var(--wave-h) * .6)}
+.nums::before,.nums::after{content:"";position:absolute;left:0;right:0;height:var(--wave-h);z-index:3;pointer-events:none;-webkit-mask:var(--w) 0 0/100% 100% no-repeat;mask:var(--w) 0 0/100% 100% no-repeat}
+.nums::before{top:calc(1px - var(--wave-h));background:var(--blue);--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 30C120 8 220 20 340 52C460 84 560 110 700 92C840 74 900 28 1050 24C1200 20 1340 70 1440 84V121H0Z'/%3E%3C/svg%3E")}
+.nums::after{bottom:-1px;background:var(--sky);--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 84C130 100 250 92 380 60C510 28 600 8 740 24C880 40 980 96 1120 92C1260 88 1370 50 1440 40V121H0Z'/%3E%3C/svg%3E")}
+.nums{box-shadow:none}

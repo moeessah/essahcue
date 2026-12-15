@@ -1,0 +1,134 @@
+/* Riso zine layer. Loaded last; decoration only (stamps, tape, doodles, stickers, card art). The print-card outline and
+   shadow values themselves live in the base files, using the --print-line / --print-shadow / --ink2 tokens in styles.css.
+   Rule: PRINTED things (cards, bubbles, labels) get a quiet ink outline and an off-register second-ink shadow.
+         TAPPABLE things (buttons, tabs, pills, chips) keep the chunky black outline and hard press shadow. */
+
+
+/* ---------- print cards ---------- */
+/* the blob behind the phone is a lime ink mask, not a bordered shape */
+.phone-col::before{
+  -webkit-mask:url(../images2/yn-blob-ink-rounded.webp) center/100% 100% no-repeat;mask:url(../images2/yn-blob-ink-rounded.webp) center/100% 100% no-repeat}
+
+/* ---------- reviews as library checkout cards ---------- */
+.quotes li{
+  position:relative;
+  --band:var(--lime);
+  --card:url(../images2/yn-card-checkout-faint.webp);
+  filter:drop-shadow(3px 4px 0 var(--ink2));
+}
+/* nth-child has the same specificity as the old colour rules and loads later, so it wins; it re-sets the card art and band */
+.quotes li:nth-child(n){
+  background-color:transparent;
+  background-image:
+    linear-gradient(var(--band) 0 44px,color-mix(in srgb,var(--black) 55%,transparent) 44px 45.5px,transparent 45.5px),
+    var(--card);
+  background-size:100% 100%,100% 100%;
+  background-position:0 0,0 0;background-repeat:no-repeat;
+}
+.quotes li:nth-child(4n+1){--band:var(--lime)}
+.quotes li:nth-child(4n+2){--band:var(--white)}
+.quotes li:nth-child(4n+3){--band:var(--pink)}
+.quotes li:nth-child(4n){--band:var(--sky)}
+.rv-who{position:absolute;left:18px;right:18px;top:0;height:44px}   /* sits inside the band */
+.quotes-wrap{position:relative}
+
+/* a single rubber stamp, on one card only (black art tinted blue) */
+.quotes li:nth-child(3)::after{
+  content:"";position:absolute;right:18px;bottom:12px;width:70px;height:70px;
+  background:color-mix(in srgb,var(--blue) 82%,transparent);
+  -webkit-mask:url(../images2/yn-stamp-five-stars-black.webp) center/contain no-repeat;mask:url(../images2/yn-stamp-five-stars-black.webp) center/contain no-repeat;
+  rotate:-7deg;pointer-events:none;mix-blend-mode:multiply;
+}
+
+/* ---------- small print details ---------- */
+.pitch mark{background:none}
+/* highlighter swipe sits behind "you're" and multiplies into the paper (swap swipe-c for b, d or e to change the stroke) */
+.pitch .hl{position:relative;isolation:isolate;white-space:nowrap;padding:0 .06em}
+.pitch .hl::before{
+  content:"";position:absolute;z-index:-1;inset:.34em -.12em -.04em;background:var(--lime);mix-blend-mode:multiply;
+  -webkit-mask:url(../images2/yn-highlight-swipe-c.webp) 0 0/100% 100% no-repeat;mask:url(../images2/yn-highlight-swipe-c.webp) 0 0/100% 100% no-repeat;
+}
+
+/* =====================================================================
+   LAYER 2: stamps, lettering, stickers and print details per section.
+   .rz = decorative, aria-hidden, absolutely placed. --m marks (mask) are black art tinted with --ink;
+   --p pieces are coloured art used as-is. Everything here is hidden under 900px so small screens stay clean.
+   ===================================================================== */
+.rz{position:absolute;display:block;pointer-events:none;z-index:var(--z,3);width:var(--w);aspect-ratio:var(--ar);rotate:var(--r,0deg);
+  background:var(--ink,var(--black));-webkit-mask:var(--img) center/100% 100% no-repeat;mask:var(--img) center/100% 100% no-repeat}
+.rz-p{background:var(--img) center/100% 100% no-repeat;-webkit-mask:none;mask:none}
+@media (max-width:900px){.rz{display:none}}
+
+/* ---- steps rail: quieter node outlines ---- */
+
+/* ---- PLAY: "your move" by the toggle, arrow from the caption up to the phone ---- */
+/* a typing bubble on step 2 and a fork on step 4 */
+/* hangs off the column (not the card) so the "locked" fade never dulls it; Play steps only */
+.try-copy::before,.try-copy::after{
+  content:"";position:absolute;pointer-events:none;z-index:3;right:-22px;rotate:var(--r);
+  aspect-ratio:var(--ar);background:var(--stk) center/100% 100% no-repeat;filter:drop-shadow(2px 3px 0 rgba(22,16,43,.28))}
+.try-copy::before{--stk:url(../images2/yn-sticker-typing-bubble-a.webp);--ar:700/430;--r:7deg;width:92px;top:106px}
+.try-copy::after{--stk:url(../images2/yn-sticker-fork-arrow-a.webp);--ar:700/584;--r:-8deg;width:76px;top:303px;right:-18px}
+.try-copy:has(#write-steps:not([hidden]))::before,.try-copy:has(#write-steps:not([hidden]))::after{display:none}
+@media (max-width:1180px){.try-copy::before,.try-copy::after{display:none}}
+
+/* ---- BOOKSHELF ---- */
+/* the TOP PICK stamp is stuck to the first book itself, so it slides with the rail: lime ink on its corner, only while the book is open. */
+.shelf-book:first-child::before{content:"";position:absolute;pointer-events:none;z-index:4;transition:opacity .2s}
+.shelf-book:first-child::before{display:none;left:calc(var(--book-height) * -.09);bottom:calc(var(--book-height) * .035);width:calc(var(--book-height) * .4);aspect-ratio:700/417;
+  background:var(--lime);-webkit-mask:url(../images2/yn-stamp-top-pick-black.webp) center/100% 100% no-repeat;mask:url(../images2/yn-stamp-top-pick-black.webp) center/100% 100% no-repeat;
+  rotate:-10deg;transform:translateZ(3px);filter:drop-shadow(1.5px 2px 0 rgba(22,16,43,.55))}
+.shelf-book.is-open:first-child::before{display:block}
+.shelf-book.dim::before{opacity:0}
+/* lozenge divider replaces the plain rule over the blurb */
+.shelf-details::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:color-mix(in srgb,var(--black) 65%,transparent);
+  -webkit-mask:url(../images2/yn-divider-lozenge.webp) center/100% 100% no-repeat;mask:url(../images2/yn-divider-lozenge.webp) center/100% 100% no-repeat}
+@media (max-width:900px){.shelf-book::before{display:none!important}}
+
+/* ---- REVIEWS ---- */
+/* lime wax seal on the seam where the shelf turns into the blue section */
+.rz-seal{--img:url(../images2/cue-seal-wax-lime.webp);--ar:700/666;--w:84px;--r:-12deg;right:11%;top:calc(var(--wave-h) * -.62);z-index:6}
+.rz-seal{background:var(--img) center/100% 100% no-repeat;-webkit-mask:none;mask:none;filter:drop-shadow(2px 3px 0 var(--black))}
+.rz-swipe{--img:url(../images2/yn-lettered-swipe.webp);--ar:1071/376;--w:104px;--r:-6deg;--ink:var(--lime);right:1%;top:0}
+
+/* ---- MORE ---- */
+.rz-rewind{--img:url(../images2/yn-sticker-rewind-a.webp);--ar:700/489;--w:54px;--r:-9deg;right:.55rem;top:14px;filter:drop-shadow(2px 3px 0 rgba(22,16,43,.25))}
+.rz-rewind{background:var(--img) center/100% 100% no-repeat;-webkit-mask:none;mask:none}
+/* perforated tear lines between the three features on wide screens */
+@media (min-width:1101px){
+  .trio>article+article{border-left:0}
+  .trio>article+article::before{content:"";position:absolute;left:-5px;top:0;bottom:0;width:10px;background:color-mix(in srgb,var(--black) 70%,transparent);
+    -webkit-mask:url(../images2/yn-perforation-v.webp) center/100% 100% no-repeat;mask:url(../images2/yn-perforation-v.webp) center/100% 100% no-repeat}
+}
+/* Characters tile: quiet outline and a pink second-ink shadow */
+
+/* ---- FAQ ---- */
+.rz-psst{--img:url(../images2/yn-lettered-psst.webp);--ar:900/373;--w:132px;--r:-7deg;--ink:var(--black);left:2%;top:-66px}
+
+/* ---- PITCH: one rose beside the highlighted closing words; sized in em so it scales with the line ---- */
+/* in-flow with zero net width (an absolutely placed box at the end of an inline <mark> makes Chrome wrap a stray fragment);
+   nowrap keeps "inside them." and its rose on one line */
+.pitch mark{white-space:nowrap}
+.pitch mark::after{content:"";display:inline-block;width:.82em;aspect-ratio:700/686;margin:0 -.98em 0 .16em;vertical-align:-.1em;rotate:14deg;pointer-events:none;
+  background:url(../images2/yn-sticker-rose-a.webp) center/100% 100% no-repeat;filter:drop-shadow(2px 3px 0 rgba(22,16,43,.25))}
+@media (max-width:900px){.pitch mark::after{display:none}}
+
+/* ---- FOOTER: perforated rule above the legal line, printed barcode ---- */
+.legal{position:relative}
+.legal::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:color-mix(in srgb,var(--black) 65%,transparent);
+  -webkit-mask:url(../images2/yn-perforation-h.webp) 0 0/auto 100% repeat-x;mask:url(../images2/yn-perforation-h.webp) 0 0/auto 100% repeat-x}
+.bc svg{filter:drop-shadow(2.5px 2.5px 0 var(--pink))}
+
+/* =====================================================================
+   LAYER 3: ink only (no paper). Depth for the hero, two doodles on the stats.
+   ===================================================================== */
+/* hero: a pink second-ink splat printed slightly off-register behind the whole collage */
+.hero-art::before{content:"";position:absolute;z-index:0;left:-26%;top:2%;width:132%;height:98%;background:var(--pink);rotate:-6deg;
+  -webkit-mask:url(../images2/yn-blob-ink-splat.webp) center/100% 100% no-repeat;mask:url(../images2/yn-blob-ink-splat.webp) center/100% 100% no-repeat}
+
+/* stats: a hand-drawn lime ring round the infinity sign, a lime star on the rating */
+.n2 .big,.n3 .big{position:relative}
+@media (min-width:901px){
+  .n2 .big::after{content:"";position:absolute;right:6%;top:-.06em;width:.26em;aspect-ratio:1;rotate:14deg;background:var(--lime);
+    -webkit-mask:url(../images2/yn-doodle-glyph-star-filled.webp) center/100% 100% no-repeat;mask:url(../images2/yn-doodle-glyph-star-filled.webp) center/100% 100% no-repeat}
+}

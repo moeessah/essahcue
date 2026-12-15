@@ -1,0 +1,271 @@
+/* Intro: a sealed letter from a character, on flat cobalt. The letter types itself
+   (with an editable "Y/n" name slab), the sender signs it, a wax seal lands, and
+   tapping the seal cracks it. The screen then opens outward from the seal and the
+   hero rises in. Tokens come from :root in styles.css. */
+@property --r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* Returning visitors: set by an inline <script> in <head> so the overlay never flashes. */
+.yi-seen .yi { display: none; }
+
+.yi {
+  --seal-shadow: drop-shadow(2px 4px 3px color-mix(in srgb, var(--black) 45%, transparent));
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: env(safe-area-inset-top, 0px) var(--gut) env(safe-area-inset-bottom, 0px);
+  background: var(--blue);
+  color: var(--white);
+}
+
+/* Reveal: a circular hole grows from the seal (--x, --y, --end are set from JS). */
+.yi.is-out {
+  --r: 0px;
+  -webkit-mask: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 1px));
+  mask: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 1px));
+  animation: yi-iris .85s cubic-bezier(.65, 0, .25, 1) forwards;
+  pointer-events: none;
+}
+.yi.is-out .yi-body { opacity: 0; translate: 0 -14px; scale: .97; transition: opacity .3s, translate .45s, scale .45s; }
+.yi.is-out .yi-skip { opacity: 0; transition: opacity .25s; }
+
+.yi-body {
+  display: grid;
+  justify-items: center;
+  gap: 40px;
+}
+
+/* The paper card. */
+.yi-card {
+  position: relative;
+  width: min(86vw, 380px);
+  padding: 32px 28px 30px;
+  background: url(../images2/yn-paper-tone-paper.webp) 0 0 / 512px, var(--paper);
+  color: var(--black);
+  box-shadow: 6px 8px 0 var(--pink);
+  rotate: -1.5deg;
+}
+.yi-tape {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 104px;
+  height: auto;
+  margin-left: -52px;
+  rotate: -3deg;
+}
+
+/* The letter. The ghost holds the final size so the typed text never shifts. */
+.yi-letter {
+  position: relative;
+  display: grid;
+  margin: 0;
+  font: 500 clamp(.98rem, .6vw + .88rem, 1.15rem) / 1.5 var(--sans);
+  white-space: pre-wrap;
+}
+.yi-ghost,
+.yi-typed { grid-area: 1 / 1; }
+.yi-ghost { visibility: hidden; }
+
+.yi-typed::after {
+  content: "";
+  display: inline-block;
+  width: 1.5px;
+  height: .85em;
+  margin-left: 3px;
+  vertical-align: -.1em;
+  background: var(--blue);
+  animation: yi-caret 1s steps(1) infinite;
+}
+.yi.is-stamped .yi-typed::after { visibility: hidden; }
+
+/* Highlighter slab (same torn shape as the hero's name field). The live one is an input. */
+.yi-mark,
+.yi-name {
+  display: inline-grid;
+  margin: 0 .05em;
+  padding: .04em .35em .08em;
+  background: var(--lime);
+  color: var(--black);
+  font-weight: 700;
+  clip-path: polygon(2% 4%, 97% 0, 99% 14%, 96% 25%, 100% 41%, 97% 58%, 100% 76%, 96% 99%, 1% 96%, 3% 78%, 0 63%, 3% 45%, 0 26%);
+  rotate: -2deg;
+}
+/* Invisible copy of the value sizes the slab to what's typed. */
+.yi-name::after {
+  content: attr(data-v) "\200b";
+  grid-area: 1 / 1;
+  visibility: hidden;
+  white-space: pre;
+}
+.yi-name input {
+  grid-area: 1 / 1;
+  width: 0;            /* no intrinsic width, so the invisible copy above sets the slab's size */
+  min-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  caret-color: var(--black);
+}
+.yi-name input,
+.yi-name input:focus-visible { outline: none; }
+
+/* Handwritten cue, same arrow as the hero's "type your name". */
+.yi-nudge {
+  position: absolute;
+  top: -10px;
+  right: 0;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: .3em;
+  font: 600 1.15rem / 1 "Caveat", cursive;
+  color: var(--blue);
+  rotate: -4deg;
+  opacity: 0;
+  transition: opacity .25s;
+  pointer-events: none;
+}
+.yi-nudge svg {
+  width: 2em;
+  height: 1.3em;
+  fill: none;
+  stroke: var(--pink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  scale: 1 -1;
+  margin-bottom: -.5em;
+}
+.yi.is-stamped:not(.is-named) .yi-nudge { opacity: 1; }
+
+/* The sender's signature, written in cobalt ink. */
+.yi-sign {
+  display: block;
+  margin-top: 8px;
+  font: 500 1.75rem / 1 "Caveat", cursive;
+  color: var(--blue);
+  rotate: -3deg;
+  transform-origin: left;
+  clip-path: inset(-10% 100% -10% 0);
+  transition: clip-path .8s cubic-bezier(.5, 0, .2, 1);
+}
+.yi.is-signed .yi-sign { clip-path: inset(-10% -4% -10% 0); }
+
+/* Wax seal on the card's corner, split into two halves along a jagged crack. */
+.yi-seal {
+  position: absolute;
+  right: -14px;
+  bottom: -30px;
+  z-index: 2;
+  display: grid;
+  width: clamp(76px, 10vw, 96px);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  filter: var(--seal-shadow);
+  opacity: 0;
+  rotate: -8deg;
+}
+.yi-seal:hover { filter: var(--seal-shadow) brightness(1.06); }
+.yi-seal:focus-visible { outline: 3px solid var(--lime); outline-offset: 6px; }
+.yi.is-stamped .yi-seal { opacity: 1; }
+/* Bigger tap target than the artwork itself. */
+.yi-seal::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; }
+
+.yi-whole,
+.yi-half { grid-area: 1 / 1; width: 100%; height: auto; }
+/* The halves only exist once the seal breaks, so no seam shows at rest. */
+.yi-half { visibility: hidden; }
+.yi.is-broken .yi-half { visibility: visible; }
+.yi.is-broken .yi-whole { visibility: hidden; }
+.yi-half--l { clip-path: polygon(0 0, 52% 0, 46% 22%, 54% 45%, 47% 70%, 53% 100%, 0 100%); }
+.yi-half--r { clip-path: polygon(52% 0, 100% 0, 100% 100%, 53% 100%, 47% 70%, 54% 45%, 46% 22%); }
+
+/* Confetti flecks thrown out when the seal breaks. */
+.yi-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px;
+  border-radius: 50%;
+  background: var(--c);
+  pointer-events: none;
+  animation: yi-spark .75s cubic-bezier(.1, .7, .3, 1) forwards;
+}
+
+.yi-hint {
+  font: 500 13px / 1 var(--sans);
+  letter-spacing: .02em;
+  color: color-mix(in srgb, var(--white) 70%, transparent);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.yi.is-stamped .yi-hint { opacity: 1; }
+.yi.is-broken .yi-hint { opacity: 0; animation: none; }
+
+.yi-skip {
+  position: absolute;
+  right: var(--gut);
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  font: 700 13px / 1 var(--sans);
+  cursor: pointer;
+}
+.yi:focus { outline: none; }
+.yi-skip:hover { background: color-mix(in srgb, #fff 16%, transparent); }
+.yi-skip:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+
+@keyframes yi-caret { 50% { opacity: 0; } }
+@keyframes yi-iris { to { --r: var(--end); } }
+@keyframes yi-card-in { from { opacity: 0; translate: 0 28px; rotate: -5deg; } }
+@keyframes yi-stamp { from { opacity: 0; scale: 1.6; rotate: -2deg; } }
+@keyframes yi-hint-in { from { opacity: 0; translate: 0 6px; } }
+@keyframes yi-bob { 50% { translate: 0 -4px; } }
+@keyframes yi-crack-l { 30% { translate: -4px 0; rotate: -4deg; } 60% { opacity: 1; } to { translate: -26px 90px; rotate: -26deg; opacity: 0; } }
+@keyframes yi-crack-r { 30% { translate: 4px 0; rotate: 4deg; } 60% { opacity: 1; } to { translate: 26px 90px; rotate: 26deg; opacity: 0; } }
+@keyframes yi-spark { to { translate: var(--dx) var(--dy); scale: .2; opacity: 0; } }
+@keyframes yi-fade { from { opacity: 0; } }
+@keyframes yi-rise { from { opacity: 0; translate: 0 22px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .yi-card { animation: yi-card-in .6s var(--ease) both; }
+  .yi.is-stamped .yi-seal { animation: yi-stamp .42s cubic-bezier(.2, 1.4, .4, 1) both; }
+  .yi.is-stamped .yi-hint { animation: yi-hint-in .5s .5s both, yi-bob 2.4s 1.2s ease-in-out infinite; }
+  .yi.is-broken .yi-half--l { animation: yi-crack-l .6s ease-in forwards; }
+  .yi.is-broken .yi-half--r { animation: yi-crack-r .6s ease-in forwards; }
+
+  /* Hero text rises in while the screen opens (class is on <html>, removed after). */
+  .yi-reveal .hero-line,
+  .yi-reveal .hero-description,
+  .yi-reveal .hero-actions { animation: yi-rise .8s var(--ease) both; }
+  .yi-reveal .nav,
+  .yi-reveal .hero-ribbon { animation: yi-fade .7s .35s var(--ease) both; }
+  .yi-reveal .hero-line:nth-child(1) { animation-delay: .3s; }
+  .yi-reveal .hero-line:nth-child(2) { animation-delay: .4s; }
+  .yi-reveal .hero-line:nth-child(3) { animation-delay: .5s; }
+  .yi-reveal .hero-description { animation-delay: .65s; }
+  .yi-reveal .hero-actions { animation-delay: .75s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yi-typed::after { animation: none; }
+  .yi-sign { transition: none; }
+}
